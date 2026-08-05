@@ -1,0 +1,164 @@
+{
+  "details": [
+    {
+      "rank": 5,
+      "noise": 0.0,
+      "empirical": 64704.298161049104,
+      "theoretical": 49551266.38139534,
+      "ratio": 0.001305805136502892,
+      "satisfied": true
+    },
+    {
+      "rank": 5,
+      "noise": 0.01,
+      "empirical": 66553.07134154587,
+      "theoretical": 49551266.38139534,
+      "ratio": 0.0013431154479340225,
+      "satisfied": true
+    },
+    {
+      "rank": 5,
+      "noise": 0.05,
+      "empirical": 101078.48678601596,
+      "theoretical": 49551266.38139534,
+      "ratio": 0.002039876963143916,
+      "satisfied": true
+    },
+    {
+      "rank": 5,
+      "noise": 0.1,
+      "empirical": 168017.89267851482,
+      "theoretical": 49551266.38139534,
+      "ratio": 0.003390789074597684,
+      "satisfied": true
+    },
+    {
+      "rank": 10,
+      "noise": 0.0,
+      "empirical": 60618.96841004897,
+      "theoretical": 49551266.38139534,
+      "ratio": 0.001223358610927634,
+      "satisfied": true
+    },
+    {
+      "rank": 10,
+      "noise": 0.01,
+      "empirical": 62552.556304995655,
+      "theoretical": 49551266.38139534,
+      "ratio": 0.001262380578198135,
+      "satisfied": true
+    },
+    {
+      "rank": 10,
+      "noise": 0.05,
+      "empirical": 97648.31277300131,
+      "theoretical": 49551266.38139534,
+      "ratio": 0.001970652213434945,
+      "satisfied": true
+    },
+    {
+      "rank": 10,
+      "noise": 0.1,
+      "empirical": 163951.0197768336,
+      "theoretical": 49551266.38139534,
+      "ratio": 0.003308715028893613,
+      "satisfied": true
+    },
+    {
+      "rank": 20,
+      "noise": 0.0,
+      "empirical": 55627.08469367995,
+      "theoretical": 49551266.38139534,
+      "ratio": 0.001122616811960347,
+      "satisfied": true
+    },
+    {
+      "rank": 20,
+      "noise": 0.01,
+      "empirical": 57618.611017254065,
+      "theoretical": 49551266.38139534,
+      "ratio": 0.0011628080415496246,
+      "satisfied": true
+    },
+    {
+      "rank": 20,
+      "noise": 0.05,
+      "empirical": 92406.6965221658,
+      "theoretical": 49551266.38139534,
+      "ratio": 0.0018648705324887738,
+      "satisfied": true
+    },
+    {
+      "rank": 20,
+      "noise": 0.1,
+      "empirical": 156572.94041188955,
+      "theoretical": 49551266.38139534,
+      "ratio": 0.0031598171317509835,
+      "satisfied": true
+    },
+    {
+      "rank": 30,
+      "noise": 0.0,
+      "empirical": 52115.963109579105,
+      "theoretical": 49551266.38139534,
+      "ratio": 0.00105175844969215,
+      "satisfied": true
+    },
+    {
+      "rank": 30,
+      "noise": 0.01,
+      "empirical": 54063.068864483605,
+      "theoretical": 49551266.38139534,
+      "ratio": 0.0010910532225021454,
+      "satisfied": true
+    },
+    {
+      "rank": 30,
+      "noise": 0.05,
+      "empirical": 87829.24699059532,
+      "theoretical": 49551266.38139534,
+      "ratio": 0.0017724924790937723,
+      "satisfied": true
+    },
+    {
+      "rank": 30,
+      "noise": 0.1,
+      "empirical": 149827.49010279114,
+      "theoretical": 49551266.38139534,
+      "ratio": 0.0030236863968232668,
+      "satisfied": true
+    },
+    {
+      "rank": 50,
+      "noise": 0.0,
+      "empirical": 46865.28848754273,
+      "theoretical": 49551266.38139534,
+      "ratio": 0.0009457939606794572,
+      "satisfied": true
+    },
+    {
+      "rank": 50,
+      "noise": 0.01,
+      "empirical": 48649.034609425486,
+      "theoretical": 49551266.38139534,
+      "ratio": 0.0009817919533069974,
+      "satisfied": true
+    },
+    {
+      "rank": 50,
+      "noise": 0.05,
+      "empirical": 79631.72822948021,
+      "theoretical": 49551266.38139534,
+      "ratio": 0.0016070573780406743,
+      "satisfied": true
+    },
+    {
+      "rank": 50,
+      "noise": 0.1,
+      "empirical": 137663.16527826135,
+      "theoretical": 49551266.38139534,
+      "ratio": 0.002778196710830155,
+      "satisfied": true
+    }
+  ]
+}

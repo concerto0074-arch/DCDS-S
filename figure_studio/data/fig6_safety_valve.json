@@ -1,0 +1,660 @@
+{
+  "tau": 5.0,
+  "r_large": 20,
+  "cell_lines": {
+    "GM12878": [
+      {
+        "label": "chr1 150-155Mb",
+        "probe_entropy": 6.069291459854845,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr2 90-95Mb",
+        "probe_entropy": 4.305587256058524,
+        "r_eff": 8,
+        "disagreement": false
+      },
+      {
+        "label": "chr17 40-45Mb",
+        "probe_entropy": 6.118156338636639,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr21 33.5-38.5Mb",
+        "probe_entropy": 6.108531949696315,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr22 20-25Mb",
+        "probe_entropy": 5.980931338133496,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr1 50-55Mb",
+        "probe_entropy": 6.11121075744004,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr1 200-205Mb",
+        "probe_entropy": 6.1022445628965265,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr2 50-55Mb",
+        "probe_entropy": 5.877432878323612,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr2 200-205Mb",
+        "probe_entropy": 6.049013242959354,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr3 50-55Mb",
+        "probe_entropy": 5.908744379339622,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr3 150-155Mb",
+        "probe_entropy": 6.088239061646289,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr4 50-55Mb",
+        "probe_entropy": 5.7068548548740505,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr4 100-105Mb",
+        "probe_entropy": 6.111561956863166,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr5 50-55Mb",
+        "probe_entropy": 6.032657350338256,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr5 100-105Mb",
+        "probe_entropy": 6.0850314661418725,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr6 50-55Mb",
+        "probe_entropy": 5.9632047715633005,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr6 100-105Mb",
+        "probe_entropy": 6.147095015558779,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr7 50-55Mb",
+        "probe_entropy": 6.093350348809048,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr7 100-105Mb",
+        "probe_entropy": 5.625887244198836,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr8 50-55Mb",
+        "probe_entropy": 6.092096502128944,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr8 100-105Mb",
+        "probe_entropy": 5.91703403561235,
+        "r_eff": 21,
+        "disagreement": false
+      },
+      {
+        "label": "chr9 50-55Mb",
+        "probe_entropy": 0.0,
+        "r_eff": 3,
+        "disagreement": false
+      },
+      {
+        "label": "chr9 100-105Mb",
+        "probe_entropy": 6.078510714891024,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr10 50-55Mb",
+        "probe_entropy": 6.0575889427896294,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr10 100-105Mb",
+        "probe_entropy": 6.049265568872871,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr11 50-55Mb",
+        "probe_entropy": 4.593147421797785,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr11 100-105Mb",
+        "probe_entropy": 6.045434419512806,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr12 50-55Mb",
+        "probe_entropy": 6.099453269347258,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr12 100-105Mb",
+        "probe_entropy": 6.029113418588285,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr13 50-55Mb",
+        "probe_entropy": 5.845741848789631,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr14 50-55Mb",
+        "probe_entropy": 6.158472983729528,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr15 50-55Mb",
+        "probe_entropy": 5.8247013537013315,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr16 40-45Mb",
+        "probe_entropy": 0.0,
+        "r_eff": 3,
+        "disagreement": false
+      },
+      {
+        "label": "chr18 50-55Mb",
+        "probe_entropy": 6.030790564183846,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr19 30-35Mb",
+        "probe_entropy": 6.124760669777355,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr20 30-35Mb",
+        "probe_entropy": 5.854282376423403,
+        "r_eff": 22,
+        "disagreement": false
+      }
+    ],
+    "K562": [
+      {
+        "label": "chr1 150-155Mb",
+        "probe_entropy": 6.145644608830802,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr2 90-95Mb",
+        "probe_entropy": 3.159455490743074,
+        "r_eff": 7,
+        "disagreement": false
+      },
+      {
+        "label": "chr17 40-45Mb",
+        "probe_entropy": 6.110315881469432,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr21 33.5-38.5Mb",
+        "probe_entropy": 6.147237240020701,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr22 20-25Mb",
+        "probe_entropy": 5.405746477947241,
+        "r_eff": 21,
+        "disagreement": false
+      },
+      {
+        "label": "chr1 50-55Mb",
+        "probe_entropy": 6.11258243379139,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr1 200-205Mb",
+        "probe_entropy": 6.10861348906044,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr2 50-55Mb",
+        "probe_entropy": 6.129888298777713,
+        "r_eff": 21,
+        "disagreement": false
+      },
+      {
+        "label": "chr2 200-205Mb",
+        "probe_entropy": 6.149468951708935,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr3 50-55Mb",
+        "probe_entropy": 6.041103032142542,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr3 150-155Mb",
+        "probe_entropy": 6.083415747262611,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr4 50-55Mb",
+        "probe_entropy": 5.6829443229625625,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr4 100-105Mb",
+        "probe_entropy": 6.117587803499671,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr5 50-55Mb",
+        "probe_entropy": 6.0378492400431645,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr5 100-105Mb",
+        "probe_entropy": 6.099071796390059,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr6 50-55Mb",
+        "probe_entropy": 5.99762600746524,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr6 100-105Mb",
+        "probe_entropy": 6.153781742831806,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr7 50-55Mb",
+        "probe_entropy": 6.122225002977933,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr7 100-105Mb",
+        "probe_entropy": 6.03909109813639,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr8 50-55Mb",
+        "probe_entropy": 6.068343736457484,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr8 100-105Mb",
+        "probe_entropy": 6.061375626523709,
+        "r_eff": 21,
+        "disagreement": false
+      },
+      {
+        "label": "chr9 50-55Mb",
+        "probe_entropy": 0.0,
+        "r_eff": 3,
+        "disagreement": false
+      },
+      {
+        "label": "chr9 100-105Mb",
+        "probe_entropy": 6.13736219312729,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr10 50-55Mb",
+        "probe_entropy": 6.087509675069239,
+        "r_eff": 21,
+        "disagreement": false
+      },
+      {
+        "label": "chr10 100-105Mb",
+        "probe_entropy": 6.059628898816771,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr11 50-55Mb",
+        "probe_entropy": 4.095687581686645,
+        "r_eff": 21,
+        "disagreement": false
+      },
+      {
+        "label": "chr11 100-105Mb",
+        "probe_entropy": 6.127407211234581,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr12 50-55Mb",
+        "probe_entropy": 6.115038436485086,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr12 100-105Mb",
+        "probe_entropy": 6.120219110426458,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr13 50-55Mb",
+        "probe_entropy": 5.915126198635726,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr14 50-55Mb",
+        "probe_entropy": 6.133775812177497,
+        "r_eff": 21,
+        "disagreement": false
+      },
+      {
+        "label": "chr15 50-55Mb",
+        "probe_entropy": 5.98785677770059,
+        "r_eff": 21,
+        "disagreement": false
+      },
+      {
+        "label": "chr16 40-45Mb",
+        "probe_entropy": 0.0,
+        "r_eff": 3,
+        "disagreement": false
+      },
+      {
+        "label": "chr18 50-55Mb",
+        "probe_entropy": 6.164774943467029,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr19 30-35Mb",
+        "probe_entropy": 6.171000203685779,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr20 30-35Mb",
+        "probe_entropy": 5.855753177286184,
+        "r_eff": 22,
+        "disagreement": false
+      }
+    ],
+    "IMR90": [
+      {
+        "label": "chr1 150-155Mb",
+        "probe_entropy": 5.953898006449449,
+        "r_eff": 24,
+        "disagreement": false
+      },
+      {
+        "label": "chr2 90-95Mb",
+        "probe_entropy": 3.002700123490492,
+        "r_eff": 7,
+        "disagreement": false
+      },
+      {
+        "label": "chr17 40-45Mb",
+        "probe_entropy": 5.936881952221304,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr21 33.5-38.5Mb",
+        "probe_entropy": 6.1381246367984295,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr22 20-25Mb",
+        "probe_entropy": 5.930555380211196,
+        "r_eff": 24,
+        "disagreement": false
+      },
+      {
+        "label": "chr1 50-55Mb",
+        "probe_entropy": 5.925596281472296,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr1 200-205Mb",
+        "probe_entropy": 6.004283850665057,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr2 50-55Mb",
+        "probe_entropy": 6.083652900323125,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr2 200-205Mb",
+        "probe_entropy": 6.0387792247153484,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr3 50-55Mb",
+        "probe_entropy": 5.88902269243782,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr3 150-155Mb",
+        "probe_entropy": 6.125227748216639,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr4 50-55Mb",
+        "probe_entropy": 5.385257334838921,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr4 100-105Mb",
+        "probe_entropy": 6.071130394481788,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr5 50-55Mb",
+        "probe_entropy": 5.747435189652333,
+        "r_eff": 22,
+        "disagreement": false
+      },
+      {
+        "label": "chr5 100-105Mb",
+        "probe_entropy": 6.120974276383992,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr6 50-55Mb",
+        "probe_entropy": 5.851770376196997,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr6 100-105Mb",
+        "probe_entropy": 6.144847460370699,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr7 50-55Mb",
+        "probe_entropy": 6.124276290651844,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr7 100-105Mb",
+        "probe_entropy": 5.919435996249778,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr8 50-55Mb",
+        "probe_entropy": 6.154468017100254,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr8 100-105Mb",
+        "probe_entropy": 6.058383607631019,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr9 50-55Mb",
+        "probe_entropy": 0.0,
+        "r_eff": 3,
+        "disagreement": false
+      },
+      {
+        "label": "chr9 100-105Mb",
+        "probe_entropy": 5.945430413299214,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr10 50-55Mb",
+        "probe_entropy": 5.963264202666565,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr10 100-105Mb",
+        "probe_entropy": 6.04119655715518,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr11 50-55Mb",
+        "probe_entropy": 4.340415832318163,
+        "r_eff": 14,
+        "disagreement": false
+      },
+      {
+        "label": "chr11 100-105Mb",
+        "probe_entropy": 6.101863797989828,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr12 50-55Mb",
+        "probe_entropy": 6.122432797481545,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr12 100-105Mb",
+        "probe_entropy": 6.102298814366974,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr13 50-55Mb",
+        "probe_entropy": 5.861421917699875,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr14 50-55Mb",
+        "probe_entropy": 6.136461341195046,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr15 50-55Mb",
+        "probe_entropy": 5.833542922956598,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr16 40-45Mb",
+        "probe_entropy": 0.0,
+        "r_eff": 3,
+        "disagreement": false
+      },
+      {
+        "label": "chr18 50-55Mb",
+        "probe_entropy": 5.949231729420287,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr19 30-35Mb",
+        "probe_entropy": 6.139134417990852,
+        "r_eff": 23,
+        "disagreement": false
+      },
+      {
+        "label": "chr20 30-35Mb",
+        "probe_entropy": 6.1073044901379765,
+        "r_eff": 23,
+        "disagreement": false
+      }
+    ]
+  }
+}

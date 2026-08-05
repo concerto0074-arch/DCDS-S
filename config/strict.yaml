@@ -1,0 +1,67 @@
+pipeline:
+  use_tensor: true
+  use_manifold: true
+  use_hierarchical_tad: false
+  auto_resolution: false
+
+data:
+  cool_path: "data/raw/chr21_10kb_200bins.cool"
+  gt_path: ""
+  chrom: "chr21"
+  resolution: 10000
+  downsample_rate: 0.0
+  n_replicas: 5
+  seed: 42
+  normalize: false
+
+struct_entropy:
+  max_levels: 3
+  inter_tad_weight: 0.3
+  min_tad_size: 5
+  entropy_threshold: 0.0
+  auto_best_bin: false
+
+tensor:
+  rank: 0
+  target_res: 1000
+  min_sr_fit_score: 60.0
+  high_conf_sr_fit_score: 80.0
+  min_sr_r2: 0.95
+  min_sr_snr_db: 8.0
+  small_matrix_full_sr_min_bins: 300
+
+manifold:
+  n_pca_components: 20
+  n_embed_components: 10
+  n_neighbors: 10
+  rsvd_q: 2
+  rsvd_p: 5
+  alpha: 0.3
+  tad_size_threshold: 200
+
+detector:
+  fdr_threshold: 0.05
+  threshold_sigma: 2.5
+  alpha_nb: 0.0
+  min_dist: 5
+  scaling_factor: 1.0
+  od_ratio_floor: 1.5
+  od_ratio_short_range: 1.2
+  short_range_threshold: 15
+  donut_w_size: 9
+  donut_hollow: 3
+  donut_strict_floor: 1.2
+  score_floor: 4.0
+  apa_floor: 1.0
+  nms_radius: 7
+  min_loop_distance: 5
+  signal_floor: 0.01
+  soft_peak_tolerance: 0.25
+  adaptive_strict_filter: false
+  strict_filter_min_bins: 300
+  strict_filter_min_candidates: 100
+  strict_donut_floor: 1.2
+  strict_apa_floor: 1.0
+  anchor_refine_radius: 5
+  hiccups_compatible_diagnostic: false
+  hiccups_snap_tolerance_bp: 200000

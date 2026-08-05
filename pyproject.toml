@@ -1,0 +1,54 @@
+﻿[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loopse"
+version = "5.0.0"
+description = "LoopSE: Hi-C Chromatin Loop Detection via Structural Entropy and Super-Resolution"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Siyuan Zhang", email = "zsypioneer@163.com"},
+]
+
+dependencies = [
+    "numpy>=1.26.0",
+    "scipy>=1.11.0",
+    "pandas>=2.1.0",
+    "cooler>=0.9.1",
+    "tensorly>=0.8.1",
+    "scikit-learn>=1.3.0",
+    "pyyaml>=6.0",
+    "pydantic>=2.4.0",
+    "loguru>=0.7.2",
+    "matplotlib>=3.8.0",
+    "seaborn>=0.13.0",
+    "requests>=2.31.0",
+    "statsmodels>=0.14.0",
+    "bioframe",
+    "fastapi>=0.104.0",
+    "uvicorn>=0.24.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "httpx",
+    "ruff",
+    "mypy",
+]
+
+celery = [
+    "celery>=5.3.0",
+    "redis>=5.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"

@@ -1,0 +1,269 @@
+{
+  "epsilon": 0.1,
+  "cell_lines": {
+    "GM12878": {
+      "epsilon_sweep": [
+        {
+          "epsilon": 0.05,
+          "total_rank": 118,
+          "rank_reduction_pct": 5.6000000000000005,
+          "mean_fit_pct": 58.32246397614917,
+          "fit_retention_pct": 99.62564705858806,
+          "r_eff_per_region": [
+            26,
+            14,
+            26,
+            26,
+            26
+          ]
+        },
+        {
+          "epsilon": 0.08,
+          "total_rank": 105,
+          "rank_reduction_pct": 16.0,
+          "mean_fit_pct": 56.52541329763136,
+          "fit_retention_pct": 96.5559493051182,
+          "r_eff_per_region": [
+            24,
+            10,
+            24,
+            24,
+            23
+          ]
+        },
+        {
+          "epsilon": 0.1,
+          "total_rank": 96,
+          "rank_reduction_pct": 23.200000000000003,
+          "mean_fit_pct": 55.12634774243354,
+          "fit_retention_pct": 94.16608437638395,
+          "r_eff_per_region": [
+            22,
+            8,
+            22,
+            22,
+            22
+          ]
+        },
+        {
+          "epsilon": 0.12,
+          "total_rank": 89,
+          "rank_reduction_pct": 28.799999999999997,
+          "mean_fit_pct": 53.84101710518168,
+          "fit_retention_pct": 91.97049990188695,
+          "r_eff_per_region": [
+            21,
+            6,
+            21,
+            21,
+            20
+          ]
+        },
+        {
+          "epsilon": 0.15,
+          "total_rank": 80,
+          "rank_reduction_pct": 36.0,
+          "mean_fit_pct": 52.31285866615697,
+          "fit_retention_pct": 89.36012024854895,
+          "r_eff_per_region": [
+            19,
+            4,
+            19,
+            19,
+            19
+          ]
+        },
+        {
+          "epsilon": 0.2,
+          "total_rank": 68,
+          "rank_reduction_pct": 45.6,
+          "mean_fit_pct": 50.08959154421871,
+          "fit_retention_pct": 85.5623653097699,
+          "r_eff_per_region": [
+            17,
+            3,
+            16,
+            16,
+            16
+          ]
+        }
+      ]
+    },
+    "K562": {
+      "epsilon_sweep": [
+        {
+          "epsilon": 0.05,
+          "total_rank": 112,
+          "rank_reduction_pct": 10.4,
+          "mean_fit_pct": 66.34311739603153,
+          "fit_retention_pct": 99.08166275086239,
+          "r_eff_per_region": [
+            26,
+            10,
+            25,
+            26,
+            25
+          ]
+        },
+        {
+          "epsilon": 0.08,
+          "total_rank": 100,
+          "rank_reduction_pct": 20.0,
+          "mean_fit_pct": 64.06237819811625,
+          "fit_retention_pct": 95.67544005738323,
+          "r_eff_per_region": [
+            24,
+            8,
+            23,
+            23,
+            22
+          ]
+        },
+        {
+          "epsilon": 0.1,
+          "total_rank": 94,
+          "rank_reduction_pct": 24.8,
+          "mean_fit_pct": 62.90053527153644,
+          "fit_retention_pct": 93.94025887297084,
+          "r_eff_per_region": [
+            22,
+            7,
+            22,
+            22,
+            21
+          ]
+        },
+        {
+          "epsilon": 0.12,
+          "total_rank": 88,
+          "rank_reduction_pct": 29.599999999999998,
+          "mean_fit_pct": 61.708411915008774,
+          "fit_retention_pct": 92.15985468026757,
+          "r_eff_per_region": [
+            21,
+            7,
+            20,
+            21,
+            19
+          ]
+        },
+        {
+          "epsilon": 0.15,
+          "total_rank": 80,
+          "rank_reduction_pct": 36.0,
+          "mean_fit_pct": 59.515513094426616,
+          "fit_retention_pct": 88.88481922948121,
+          "r_eff_per_region": [
+            19,
+            6,
+            19,
+            19,
+            17
+          ]
+        },
+        {
+          "epsilon": 0.2,
+          "total_rank": 67,
+          "rank_reduction_pct": 46.400000000000006,
+          "mean_fit_pct": 56.0378894799361,
+          "fit_retention_pct": 83.69108182807902,
+          "r_eff_per_region": [
+            16,
+            5,
+            16,
+            16,
+            14
+          ]
+        }
+      ]
+    },
+    "IMR90": {
+      "epsilon_sweep": [
+        {
+          "epsilon": 0.05,
+          "total_rank": 117,
+          "rank_reduction_pct": 6.4,
+          "mean_fit_pct": 55.29832240755381,
+          "fit_retention_pct": 100.37255652912232,
+          "r_eff_per_region": [
+            27,
+            9,
+            27,
+            27,
+            27
+          ]
+        },
+        {
+          "epsilon": 0.08,
+          "total_rank": 107,
+          "rank_reduction_pct": 14.399999999999999,
+          "mean_fit_pct": 53.633613574745254,
+          "fit_retention_pct": 97.35092632135346,
+          "r_eff_per_region": [
+            25,
+            7,
+            25,
+            25,
+            25
+          ]
+        },
+        {
+          "epsilon": 0.1,
+          "total_rank": 101,
+          "rank_reduction_pct": 19.2,
+          "mean_fit_pct": 52.62098409505718,
+          "fit_retention_pct": 95.51289208689788,
+          "r_eff_per_region": [
+            24,
+            7,
+            23,
+            23,
+            24
+          ]
+        },
+        {
+          "epsilon": 0.12,
+          "total_rank": 95,
+          "rank_reduction_pct": 24.0,
+          "mean_fit_pct": 51.141701000271595,
+          "fit_retention_pct": 92.82783005265325,
+          "r_eff_per_region": [
+            23,
+            6,
+            22,
+            22,
+            22
+          ]
+        },
+        {
+          "epsilon": 0.15,
+          "total_rank": 88,
+          "rank_reduction_pct": 29.599999999999998,
+          "mean_fit_pct": 49.51626212506288,
+          "fit_retention_pct": 89.87747915079237,
+          "r_eff_per_region": [
+            21,
+            5,
+            21,
+            20,
+            21
+          ]
+        },
+        {
+          "epsilon": 0.2,
+          "total_rank": 77,
+          "rank_reduction_pct": 38.4,
+          "mean_fit_pct": 47.40546323298988,
+          "fit_retention_pct": 86.04614626595851,
+          "r_eff_per_region": [
+            19,
+            4,
+            18,
+            18,
+            18
+          ]
+        }
+      ]
+    }
+  }
+}
