@@ -37,12 +37,13 @@ plt.rcParams.update({
     "pdf.fonttype": 42, "ps.fonttype": 42,
 })
 
-# 标准 Hi-C 顺序色（白→红, Juicebox/cooltools 风格）
+# 接触矩阵红色顺序色（白→深红, ColorBrewer Reds, Juicebox 风格）
 HIC_CMAP = LinearSegmentedColormap.from_list("loopse_hic", [
     (0.0, "#ffffff"), (0.15, "#fff5f0"), (0.35, "#fcbba1"),
     (0.55, "#fc9272"), (0.70, "#fb6a4a"), (0.85, "#de2d26"),
     (1.00, "#a50f15"),
 ])
+# 残差图用暖色 YlOrRd 系
 RESIDUAL_CMAP = LinearSegmentedColormap.from_list("residual", [
     (0, "#ffffcc"), (0.3, "#fed976"), (0.6, "#fd8d3c"),
     (0.85, "#e31a1c"), (1, "#800026"),

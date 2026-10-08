@@ -8,9 +8,9 @@
   ],
   "cell_lines": {
     "GM12878": {
-      "se_fit_r_abs": 0.8609680381200701,
-      "se_err_r_abs": 0.8976858536353868,
-      "neg_log10_p": 8.985476206143053,
+      "se_fit_r_abs": 0.9614612637284224,
+      "se_err_r_abs": 0.9762225306071768,
+      "neg_log10_p": 16.510943096594072,
       "rank_reduction_pct": 23.200000000000003,
       "fit_retention_pct": 94.16608437638395,
       "r_eff_per_region": [

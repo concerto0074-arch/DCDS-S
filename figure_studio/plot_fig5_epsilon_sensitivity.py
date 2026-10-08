@@ -55,14 +55,14 @@ def main():
             continue
         eps_list = [e["epsilon"] for e in sweep]
         rank_red = [e["rank_reduction_pct"] for e in sweep]
-        fit_ret = [e["fit_retention_pct"] for e in sweep]
+        relative_fit = [e["fit_retention_pct"] for e in sweep]
         color = CL_COLORS.get(cname, "#333333")
         mk = CL_MARKERS.get(cname, "o")
 
         axL.plot(eps_list, rank_red, marker=mk, color=color, lw=1.8, ms=6,
                  markerfacecolor="white", markeredgewidth=1.1, markeredgecolor=color,
                  label=cname)
-        axR.plot(eps_list, fit_ret, marker=mk, color=color, lw=1.8, ms=6,
+        axR.plot(eps_list, relative_fit, marker=mk, color=color, lw=1.8, ms=6,
                  markerfacecolor="white", markeredgewidth=1.1, markeredgecolor=color,
                  label=cname)
 
@@ -75,13 +75,17 @@ def main():
 
     axL.set_ylabel("Rank reduction (%)")
     axL.set_title(r"(a) Rank reduction vs. $\epsilon$", fontweight="bold")
-    axR.set_ylabel("Fit retention (%)")
-    axR.set_title(r"(b) Fit retention vs. $\epsilon$", fontweight="bold")
+    axR.axhline(100, color="#777777", linestyle="--", lw=0.9, alpha=0.7)
+    axR.text(0.198, 100.25, "fixed $r=25$ reference", ha="right", va="bottom",
+             fontsize=7.5, color="#666666")
+    axR.set_ylabel("Relative mean fit (%)")
+    axR.set_title(r"(b) Mean fit relative to fixed $r=25$", fontweight="bold")
 
     axL.annotate(f"Default $\\epsilon={EPSILON}$", (EPSILON, axL.get_ylim()[1]),
                  fontsize=8, ha="left", va="top", xytext=(4, -4),
                  textcoords="offset points", color="#333333")
     axL.legend(frameon=False, fontsize=9, loc="upper left")
+    axR.legend(frameon=False, fontsize=9, loc="lower left")
 
     out = OUT / "fig_epsilon_sensitivity.png"
     fig.savefig(out, dpi=300, bbox_inches="tight")

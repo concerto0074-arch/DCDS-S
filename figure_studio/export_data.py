@@ -7,7 +7,7 @@
 输出到 figure_studio/data/：
     fig1_matrices.npz          Figure 1 的 6 个 500x500 矩阵 (chr2/chr21 x raw/bg/residual)
     fig1_meta.json             Figure 1 元信息 (标签/SE/Fit/残差能量比)
-    fig2_error_bound.json      Figure 2 误差界验证 20 组 (rank, noise, ratio)
+    fig2_error_bound.json      Figure 2 经验参考尺度比较 20 组 (rank, noise, ratio)
     fig3_entropy_kl.json       Figure 3 34 窗口 SE/Fit/KL + 相关性 + 5 窗口 F1
     fig4_spectral_adaptive.json Figure 4 三细胞系谱衰减/r_eff/SE/Pareto
     fig5_epsilon_sensitivity.json Figure 5 三细胞系 epsilon 扫描
@@ -84,9 +84,9 @@ def export_fig1():
 
     regions = [
         {"key": "chr2", "chrom": "chr2", "start": 90_000_000, "end": 95_000_000,
-         "label": "chr2: 90–95 Mb", "se": 4.05, "desc": "Low SE (clear TAD blocks)"},
+         "label": "chr2: 90–95 Mb", "se": 3.5208, "desc": "Low SE (clear TAD blocks)"},
         {"key": "chr21", "chrom": "chr21", "start": 33_500_000, "end": 38_500_000,
-         "label": "chr21: 33.5–38.5 Mb", "se": 6.16, "desc": "High SE (diffuse structure)"},
+         "label": "chr21: 33.5–38.5 Mb", "se": 5.2541, "desc": "High SE (diffuse structure)"},
     ]
     arrays, meta = {}, {"resolution": 10_000, "regions": []}
     for r in regions:
@@ -105,12 +105,12 @@ def export_fig1():
 
 
 # ────────────────────────────────────────────────────────────────
-# Figure 2: error bound verification (20 组 rank–noise)
+# Figure 2: HOOI-plus-tail empirical reference-scale comparison
 # ────────────────────────────────────────────────────────────────
 def export_fig2():
-    print("[Fig2] error bound details ...")
-    d = load(RES_DIR / "tensor_math_full_analysis.json")
-    details = d["modules"]["M2_error_bounds"]["details"]
+    print("[Fig2] empirical reference-scale details ...")
+    d = load(RES_DIR / "rtucker_error_bound_verification.json")
+    details = d["details"]
     dump({"details": details}, "fig2_error_bound.json")
 
 

@@ -7,6 +7,12 @@ StructEntropy Engine — 结构熵驱动的 TAD 识别与拓扑权重生成
 3. 一维熵 (1D Entropy) 计算与 TAD 边界打分
 4. TAD mask 生成 — 软权重 (inter_tad_weight)
 5. 熵权重矩阵 (entropy_weight) 生成 — 用于融合引擎
+
+v4.0: 移除 NetworkX 依赖, O(N) 复杂度
+v4.1: 贪心合并增加节点贡献 delta (_compute_node_delta)
+v4.2: auto_best_bin 自动分辨率选择
+v4.3: 软 TAD mask (inter_tad_weight=0.3)
+v4.5: 修复二维结构熵社区级项权重 (体积 d_c → 割 g_c), 恢复分区依赖性
 """
 
 import numpy as np
@@ -31,7 +37,7 @@ class TAD:
 class StructEntropyConfig:
     """结构熵引擎配置"""
     max_levels: int = 3
-    inter_tad_weight: float = 0.3  # 软 TAD mask 权重
+    inter_tad_weight: float = 0.3  # 软 TAD mask, v4.3 从 0.0 改为 0.3
     min_tad_size: int = 5
     entropy_threshold: float = 0.1
     auto_best_bin: bool = False
@@ -75,7 +81,7 @@ class StructEntropyEngine:
         logger.info(f"StructEntropy: matrix size {n}x{n}, resolution {resolution}")
 
         # Step 1: 初始化 TAD — 基于 1D 熵边界检测
-        # 单 bin TAD 的熵=0 是全局最小值，贪心合并无法减少熵，
+        # v4.3 fix: 单 bin TAD 的熵=0 是全局最小值，贪心合并无法减少熵
         # 改用 1D 熵检测 TAD 边界，生成有意义的初始分区
         self.tads = self._init_tads_from_entropy(matrix)
 
@@ -108,6 +114,7 @@ class StructEntropyEngine:
         """
         基于 1D 熵边界检测初始化 TAD 分区
 
+        v4.3: 替代单 bin 初始化
         策略: 计算 1D 熵曲线，在局部极大值处切分 TAD 边界
         """
         n = matrix.shape[0]
@@ -148,12 +155,15 @@ class StructEntropyEngine:
         """
         计算二维结构熵 H²(X)
 
-        H²(X) = -Σ_c (d_c/D) log(d_c/D)           [社区级熵]
-              + Σ_c (d_c/D) * H_c                    [节点级熵]
+        H²(X) = -Σ_c (g_c/D) log(V_c/D)           [社区级(模块)熵, g_c=割]
+              + Σ_c (V_c/D) * H_c                    [节点级熵, V_c=d_c=体积]
         H_c   = -Σ_i∈c (d_i/d_c) log(d_i/d_c)
 
-        加入社区级熵项，合并社区时社区数减少 → 社区级熵下降 → delta 可为负。
-        向量化消除双重 Python 循环。
+        v4.3 fix: 加入社区级熵项，合并社区时社区数减少 → 社区级熵下降 → delta 可为负
+        v4.4 perf: 向量化消除 O(N²) Python 循环
+        v4.5 fix: 社区级项权重由体积 d_c 改为割 g_c=d_c-Σ_{i,j∈c}A_ij。
+                  用 d_c 会与节点级交叉项精确抵消, 使 H² 退化为全局一维度分布熵
+                  (与分区无关); 用割 g_c 后 H² 真正依赖分区, 合并降熵才有意义。
         """
         degrees = matrix.sum(axis=1)
         d_total = degrees.sum()
@@ -166,9 +176,11 @@ class StructEntropyEngine:
             d_c = degrees[tad.start:tad.end].sum()
             if d_c == 0:
                 continue
-            # 社区级熵: -(d_c/D) * log(d_c/D)
             p_c = d_c / d_total
-            entropy -= p_c * np.log(p_c)
+            # 社区级(模块级)熵: -(g_c/D) * log(V_c/D), g_c=跨边界的割(依赖分区)
+            internal = matrix[tad.start:tad.end, tad.start:tad.end].sum()
+            g_c = d_c - internal
+            entropy -= (g_c / d_total) * np.log(p_c)
             # 节点级熵: (d_c/D) * H_c  — 向量化
             d_members = degrees[tad.start:tad.end]
             mask = d_members > 0
@@ -184,8 +196,8 @@ class StructEntropyEngine:
         """
         计算合并两个相邻 TAD 后的熵变化 delta
 
-        包含社区级熵 + 节点级熵的完整 delta。
-        向量化消除内层 Python 循环。
+        v4.3 fix: 包含社区级熵 + 节点级熵的完整 delta
+        v4.4 perf: 向量化消除内层 Python 循环
         """
         degrees = matrix.sum(axis=1)
         d_total = degrees.sum()
@@ -198,7 +210,10 @@ class StructEntropyEngine:
             if d_c == 0:
                 return 0.0
             p_c = d_c / d_total
-            e = -p_c * np.log(p_c)
+            # v4.5: 模块级项用割 g_c 加权, 合并相邻社区会消去内部边→改变 g_c→delta 依赖分区
+            internal = matrix[start:end, start:end].sum()
+            g_c = d_c - internal
+            e = -(g_c / d_total) * np.log(p_c)
             d_members = degrees[start:end]
             mask = d_members > 0
             if mask.any():
@@ -223,7 +238,7 @@ class StructEntropyEngine:
         1. delta < 0 (熵减少)
         2. 合并后 TAD 大小 >= min_tad_size
 
-        全向量化 — 批量计算所有相邻 TAD 对的 delta
+        v4.4 perf: 全向量化 — 批量计算所有相邻 TAD 对的 delta
         """
         max_iterations = 50
         iteration = 0
@@ -241,11 +256,15 @@ class StructEntropyEngine:
 
             # 预计算每个 TAD 的度数和
             tad_d_c = np.array([degrees[t.start:t.end].sum() for t in self.tads])
-            # 预计算每个 TAD 的社区级熵贡献
+            # 预计算每个 TAD 的社区级熵贡献 (v4.5: 用割 g_c 而非体积 d_c 加权)
             tad_p_c = tad_d_c / d_total
             log_p_c = np.zeros_like(tad_p_c)
             np.log(tad_p_c, where=tad_p_c > 0, out=log_p_c)
-            tad_community_e = np.where(tad_p_c > 0, -tad_p_c * log_p_c, 0.0)
+            tad_g_c = np.array([
+                tad_d_c[k] - matrix[t.start:t.end, t.start:t.end].sum()
+                for k, t in enumerate(self.tads)
+            ])
+            tad_community_e = np.where(tad_p_c > 0, -(tad_g_c / d_total) * log_p_c, 0.0)
 
             # 预计算每个 TAD 的节点级熵贡献
             tad_node_e = np.zeros(n_tads, dtype=np.float64)
@@ -276,7 +295,10 @@ class StructEntropyEngine:
                 # entropy_after = merged community_e + merged node_e
                 d_merged = tad_d_c[i] + tad_d_c[i+1]
                 p_merged = d_merged / d_total
-                e_merged_community = -p_merged * np.log(p_merged) if p_merged > 0 else 0.0
+                # v4.5: 合并块的割 g_merged (相邻块 [a.start:b.end] 的跨边界边)
+                internal_merged = matrix[tad_a.start:tad_b.end, tad_a.start:tad_b.end].sum()
+                g_merged = d_merged - internal_merged
+                e_merged_community = -(g_merged / d_total) * np.log(p_merged) if p_merged > 0 else 0.0
 
                 # Merged node entropy
                 d_members_a = degrees[tad_a.start:tad_a.end]
@@ -297,7 +319,7 @@ class StructEntropyEngine:
             if best_delta >= -self.config.entropy_threshold:
                 break
 
-            # 额外保护 — 极小 delta 合并无意义, 停止
+            # v4.4: 额外保护 — 极小 delta 合并无意义, 停止
             if best_delta > -1e-6:
                 break
 
@@ -322,7 +344,7 @@ class StructEntropyEngine:
         生成 TAD mask 矩阵
 
         同一 TAD 内: mask = 1.0
-        不同 TAD 间: mask = inter_tad_weight
+        不同 TAD 间: mask = inter_tad_weight (v4.3: 0.3, 之前: 0.0)
         """
         mask = np.full((n, n), self.config.inter_tad_weight, dtype=np.float64)
 
@@ -340,7 +362,7 @@ class StructEntropyEngine:
         权重 = 1 - local_entropy / max_entropy
         local_entropy 基于 2D 窗口内的接触分布
 
-        向量化消除双重 Python 循环。
+        v4.4 perf: 向量化消除 O(N²) Python 循环
         """
         n = matrix.shape[0]
         weight = np.ones((n, n), dtype=np.float64)
@@ -383,6 +405,7 @@ class StructEntropyEngine:
         """
         将层级 TAD 展平为 List[List[int]] 格式
 
+        v4.2 修复: 从 List[Dict] 改为 List[List[int]]
         每个 TAD 表示为 [start, end]
         """
         result = []
@@ -398,7 +421,7 @@ class StructEntropyEngine:
         在每个 bin 位置计算左右窗口的接触分布熵,
         边界处熵值较高 (左右分布差异大)
 
-        向量化 — 使用 cumsum 累积和实现。
+        v4.4 perf: 向量化 — 使用 cumsum 替代 O(N³) 循环
         """
         n = matrix.shape[0]
         entropy_1d = np.zeros(n, dtype=np.float64)

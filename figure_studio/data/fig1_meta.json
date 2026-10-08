@@ -4,7 +4,7 @@
     {
       "key": "chr2",
       "label": "chr2: 90–95 Mb",
-      "se": 4.05,
+      "se": 3.5208,
       "desc": "Low SE (clear TAD blocks)",
       "start": 90000000,
       "fit": 91.14504542266319,
@@ -13,7 +13,7 @@
     {
       "key": "chr21",
       "label": "chr21: 33.5–38.5 Mb",
-      "se": 6.16,
+      "se": 5.2541,
       "desc": "High SE (diffuse structure)",
       "start": 33500000,
       "fit": 42.483552951416655,
